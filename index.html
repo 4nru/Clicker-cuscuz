@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Click do Cuzcuz</title>  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    #score {
+      font-size: 24px;
+      margin: 20px;
+    }
+
+    img {
+      width: 200px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    img:active {
+      transform: scale(0.9);
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #loja {
+      display: none;
+      margin-top: 20px;
+    }
+  </style></head><body>  <h1>🥣 Click do Cuzcuz</h1>  <div id="score">Pontos: 0</div>  <img id="cuzcuzImg" src="cuzcuz.jpg" width="200">  <br><button id="toggleLoja">Abrir Loja 🛒</button>
+
+  <div id="loja">
+    <button id="upgradeClick">Manteiga Extra (+1 por clique) - Custo: 10</button>
+    <br>
+    <button id="upgradeAuto">Cuzcuzeiro Automático (+1 por segundo) - Custo: 25</button>
+  </div>  <script>
+    let pontos = 0;
+    let ganhoPorClique = 1;
+    let ganhoAutomatico = 0;
+
+    let custoClick = 10;
+    let custoAuto = 25;
+
+    const score = document.getElementById("score");
+    const img = document.getElementById("cuzcuzImg");
+    const toggleLoja = document.getElementById("toggleLoja");
+    const loja = document.getElementById("loja");
+    const upgradeClick = document.getElementById("upgradeClick");
+    const upgradeAuto = document.getElementById("upgradeAuto");
+
+    img.onclick = () => {
+      pontos += ganhoPorClique;
+      atualizarTela();
+    };
+
+    upgradeClick.onclick = () => {
+      if (pontos >= custoClick) {
+        pontos -= custoClick;
+        ganhoPorClique++;
+        custoClick = Math.floor(custoClick * 1.5);
+        upgradeClick.innerText = `Manteiga Extra (+1 por clique) - Custo: ${custoClick}`;
+        atualizarTela();
+      }
+    };
+
+    upgradeAuto.onclick = () => {
+      if (pontos >= custoAuto) {
+        pontos -= custoAuto;
+        ganhoAutomatico++;
+        custoAuto = Math.floor(custoAuto * 1.5);
+        upgradeAuto.innerText = `Cuzcuzeiro Automático (+1 por segundo) - Custo: ${custoAuto}`;
+        atualizarTela();
+      }
+    };
+
+    toggleLoja.onclick = () => {
+      if (loja.style.display === "none") {
+        loja.style.display = "block";
+        toggleLoja.innerText = "Fechar Loja ❌";
+      } else {
+        loja.style.display = "none";
+        toggleLoja.innerText = "Abrir Loja 🛒";
+      }
+    };
+
+    setInterval(() => {
+      pontos += ganhoAutomatico;
+      atualizarTela();
+    }, 1000);
+
+    function atualizarTela() {
+      score.innerText = "Pontos: " + pontos;
+    }
+  </script></body>
+</html>
